@@ -1,0 +1,10 @@
+---
+import { SCORE_API_ENDPOINT } from "astro:env/server";
+
+const res = await fetch(SCORE_API_ENDPOINT);
+const scoreValue = await res.text();
+
+const { slug } = Astro.props;
+---
+
+<h5 class="text-xs" id="score">⭐️ Puntuación: {scoreValue.trim()}/5</h5>

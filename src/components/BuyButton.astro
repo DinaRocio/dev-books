@@ -1,0 +1,14 @@
+---
+import Button from "./Button.astro";
+
+const SPAIN = "ES";
+const country = Astro.request.headers.get("X-Vercel-IP-Country") ?? "ES";
+
+const storeCountry = country === SPAIN ? "spain" : "peru";
+const countryName = country === SPAIN ? "España" : "Estados Unidos";
+
+const { buy } = Astro.props;
+const url = buy[storeCountry];
+---
+
+<Button href={url}>Comprar en Amazon {countryName}</Button>

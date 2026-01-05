@@ -1,11 +1,45 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+
+const books = await getCollection("books");
+
+export const prerender = true;
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Welcome">
+  <main>
+    <h1 class="text-center text-7xl font-extrabold">
+      Dev 🫦<span class="block">books</span>
+    </h1>
+    <section aria-label="Recommended Books for Developers">
+      <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 hove">
+        {
+          books.map((book) => (
+            <li class="bg-fuchsia-800 rounded-lg p-4 shadow-md hover:scale-105 transition-all duration-300">
+              <a href={`/books/${book.slug}`}>
+                <img
+                  transition:name={`${book.data.img}-${book.slug}`}
+                  src={book.data.img}
+                  alt={book.data.title}
+                  class="w-full h-48 object-cover rounded-lg"
+                />
+              </a>
+              <h2 class="text-2xl font-bold ">{book.data.title}</h2>
+              <p class="text-amber-300">{book.data.description}</p>
+              <a href={book.data.buy.spain} class="text-blue-500">
+                Buy in Spain
+              </a>
+              <a href={book.data.buy.peru} class="text-blue-500">
+                Buy in Peru
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
 </Layout>

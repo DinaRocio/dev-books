@@ -1,0 +1,7 @@
+---
+const { title, href, target } = Astro.props;
+---
+
+<a href={href} target={target} class="bg-yellow-400 p-3 rounded text-black">
+  <slot />
+</a>
